@@ -1,0 +1,43 @@
+cone_slam_node:
+  ros__parameters:
+    # ── Sliding Window ─────────────────────────────────────
+    # Number of recent keyframe poses kept in the optimization window
+    window_size: 20
+
+    # Minimum translation (meters) to add a new keyframe
+    keyframe_dist: 0.5
+
+    # Minimum rotation (radians, ~11 deg) to add a new keyframe
+    keyframe_angle: 0.2
+
+    # ── Data Association ───────────────────────────────────
+    # Max euclidean distance (m) to associate a detection with a landmark
+    association_dist_threshold: 1.5
+
+    # Mahalanobis distance gate (chi-square threshold)
+    # For 2-DOF: 95% confidence → ~2.45, 99% → ~3.22
+    mahalanobis_threshold: 3.0
+
+    # A cone landmark must be seen this many times before it's "confirmed"
+    # and included in the published map
+    min_observations_to_confirm: 3
+
+    # ── Odometry Noise (std deviation) ────────────────────
+    # FAST-LIO2 is quite accurate; these can be tight
+    odom_noise_x:     0.05   # meters
+    odom_noise_y:     0.05
+    odom_noise_z:     0.02
+    odom_noise_roll:  0.01   # radians
+    odom_noise_pitch: 0.01
+    odom_noise_yaw:   0.03
+
+    # ── Observation Noise (std deviation) ─────────────────
+    # Camera cone detection uncertainty; increase if detections are noisy
+    obs_noise_x: 0.15   # meters
+    obs_noise_y: 0.15
+    obs_noise_z: 0.10   # z is less reliable
+
+    # ── g2o Optimization ──────────────────────────────────
+    g2o_iterations: 10
+    use_robust_kernel: true
+    robust_kernel_delta: 0.5
